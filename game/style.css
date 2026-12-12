@@ -1,0 +1,32 @@
+/* Sporebound Hollow page shell: the canvas carries the whole game. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #05071c; }
+body {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  font-family: Georgia, "Times New Roman", serif;
+  background:
+    radial-gradient(900px 500px at 18% 8%, rgba(255, 79, 163, 0.16), transparent 60%),
+    radial-gradient(1000px 620px at 88% 92%, rgba(45, 226, 197, 0.14), transparent 60%),
+    #05071c;
+  overflow: hidden;
+}
+#stage { position: relative; width: min(100vw, calc(100vh * 16 / 9)); }
+#game {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(120, 240, 220, 0.18);
+  cursor: crosshair;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+#fallback {
+  position: absolute; inset: auto 0 8px 0; margin: 0;
+  text-align: center; color: #9fd8cf; font-size: 14px; pointer-events: none;
+}
+#fallback.hidden { display: none; }
+@media (max-aspect-ratio: 4/3) { #stage { width: 100vw; } }
